@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- A small page built from the Local & Friendly tokens. slop-check should pass it with no high findings. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hale Plumbing & Heating · Stockport plumber</title>
+  <meta name="description" content="Same-week boiler repairs and servicing in Stockport, Cheadle and Bramhall. Gas Safe registered, fixed prices before we start.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: "Young Serif", Georgia, serif;
+      --font-body: "DM Sans", system-ui, sans-serif;
+      --color-bg: #F7F4EE; --color-surface: #FFFFFF; --color-text: #1D2733; --color-muted: #4F5966;
+      --color-line: #DCD6CB; --color-accent: #F26B1D; --color-accent-ink: #1D2733;
+      --step-0: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);
+      --step-hero: clamp(2.25rem, 1.4rem + 3.8vw, 4.25rem);
+      --radius: 12px; --radius-control: 10px;
+      --section-s: clamp(3rem, 2.2rem + 3.5vw, 6rem);
+      --section-m: clamp(4rem, 3rem + 4vw, 8rem);
+      --ease: cubic-bezier(0.2, 0, 0, 1); --dur: 200ms;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font: 400 var(--step-0)/1.6 var(--font-body); }
+    h1, h2 { font-family: var(--font-display); font-weight: 400; line-height: 1.05; text-wrap: balance; margin: 0 0 0.5em; }
+    h1 { font-size: var(--step-hero); }
+    h2 { font-size: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem); }
+    p { text-wrap: pretty; max-width: 62ch; }
+    .wrap { width: min(74rem, 100% - 2 * clamp(1rem, 4vw, 3rem)); margin-inline: auto; }
+    .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; padding-block: var(--section-s) var(--section-m); align-items: end; }
+    .phone { font: 700 clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem)/1 var(--font-body); color: var(--color-text); text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
+    .button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.4rem; border-radius: var(--radius-control); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; text-decoration: none; transition: background-color var(--dur) var(--ease); }
+    .button:hover { background: #E35E12; }
+    :focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; }
+    .photo { aspect-ratio: 4 / 5; background: #E6DFD3; border-radius: var(--radius); display: grid; place-items: end start; padding: 1rem; color: var(--color-muted); font-size: 0.875rem; }
+    .services { padding-block: var(--section-m) var(--section-s); border-top: 1px solid var(--color-line); }
+    .services dl { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem 2rem; max-width: 40rem; }
+    .services dt { font-weight: 500; } .services dd { margin: 0; font-variant-numeric: tabular-nums; }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p>Gas Safe registered · fixed prices · 14 years in Stockport</p>
+        <h1>Stockport plumber. Same-week boiler repairs.</h1>
+        <p>You'll get Dan or Priya, not a call centre, and the price before we start. Boiler service from £85.</p>
+        <p><a class="phone" href="tel:+441614960000">0161 496 0000</a></p>
+        <a class="button" href="#quote">Get a fixed-price quote</a>
+      </div>
+      <figure class="photo" role="img" aria-label="Placeholder for a photo of Dan fitting a boiler">Photo: Dan fitting a boiler in a Stockport kitchen, daylight</figure>
+    </section>
+    <section class="services" id="prices">
+      <h2>What it costs</h2>
+      <dl>
+        <dt>Annual boiler service</dt><dd>£85</dd>
+        <dt>Boiler repair, first hour</dt><dd>£95</dd>
+        <dt>Radiator replacement</dt><dd>from £160</dd>
+      </dl>
+      <img src="van.svg" alt="Hale Plumbing's green van parked on a terraced street" width="800" height="533">
+    </section>
+  </main>
+</body>
+</html>

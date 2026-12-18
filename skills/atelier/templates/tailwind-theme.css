@@ -1,0 +1,92 @@
+/*
+  atelier · Tailwind v4 bridge
+  ---------------------------------------------------------------------------
+  Plain CSS projects don't need this file: use the DESIGN.md tokens in :root.
+
+  Tailwind v4 projects (globals.css / app.css):
+
+    @import "tailwindcss";
+    @import "./design-tokens.css";    DESIGN.md tokens, wrapped in @theme { … }
+    @import "./tailwind-theme.css";   this file
+
+  Our token names already follow Tailwind's namespaces (--color-*, --font-*,
+  --leading-*, --tracking-*, --radius-*), so put the DESIGN.md block inside
+  `@theme { … }` instead of `:root { … }`. That alone gives you:
+    bg-bg  bg-surface  text-text  text-muted  border-line  bg-accent
+    text-accent-ink  font-display  font-body  font-mono  leading-display
+    tracking-display  rounded-control  (plus any extra colours a style adds)
+  If your Tailwind version drops variables that no utility uses, write
+  `@theme static { … }` so every token reaches :root.
+
+  Don't redeclare those same names here with var(): `--color-bg: var(--color-bg)`
+  points at itself and breaks the token. This file only adds the aliases
+  Tailwind can't infer from our names.
+*/
+
+@theme inline {
+  /* Type scale: text-hero, text-step-3 … text-step--1 */
+  --text-hero: var(--step-hero);
+  --text-hero--line-height: var(--leading-display);
+  --text-step-3: var(--step-3);
+  --text-step-3--line-height: 1.08;
+  --text-step-2: var(--step-2);
+  --text-step-1: var(--step-1);
+  --text-step-0: var(--step-0);
+  --text-step--1: var(--step--1);
+  --font-weight-display: var(--weight-display);
+
+  /* Shape: rounded-card, shadow-card */
+  --radius-card: var(--radius);
+  --shadow-card: var(--shadow);
+
+  /* Motion: ease-brand (durations: duration-(--dur), duration-(--dur-fast)) */
+  --ease-brand: var(--ease);
+
+  /* Spacing: p-m, gap-l, py-section-m, mt-section-l … */
+  --spacing-3xs: var(--space-3xs);
+  --spacing-2xs: var(--space-2xs);
+  --spacing-xs: var(--space-xs);
+  --spacing-s: var(--space-s);
+  --spacing-m: var(--space-m);
+  --spacing-l: var(--space-l);
+  --spacing-xl: var(--space-xl);
+  --spacing-2xl: var(--space-2xl);
+  --spacing-3xl: var(--space-3xl);
+  --spacing-section-s: var(--section-s);
+  --spacing-section-m: var(--section-m);
+  --spacing-section-l: var(--section-l);
+  --spacing-gutter: var(--gutter);
+
+  /* Line length: max-w-measure */
+  --container-measure: var(--measure);
+}
+
+/* The display treatment in one class: case, weight, tracking and leading from the style. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  text-transform: var(--case-display);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+  text-wrap: balance;
+}
+
+/* Small tracked label (eyebrows, section numbers, table heads). */
+@utility label {
+  font-family: var(--font-label, var(--font-body));
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Full-bleed content grid from references/layout-and-grid.md. */
+@utility page-grid {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [content-start] var(--content) [content-end]
+    minmax(var(--gutter), 1fr) [full-end];
+}
+
+/* Style-specific utilities (grain, halftone, arch, checks …) go below, from the style file's Tailwind note. */
